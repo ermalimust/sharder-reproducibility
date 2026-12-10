@@ -1,0 +1,26 @@
+{
+  "original_release": "https://github.com/ermalimust/sharder-reproducibility/releases/tag/v1.0.0",
+  "asset": "FGCS_reproducibility_public_v1.0.0.zip",
+  "files": [
+    {
+      "artifact_relative_path": "03_experiments/code/sharder_prototype.py",
+      "sha256": "b04067c6f72a41a7b26a9c7b1df5774929c33233a8d916c6489b1fe887f342a9",
+      "size_bytes": 369769
+    },
+    {
+      "artifact_relative_path": "03_experiments/code/sharder_simpy.py",
+      "sha256": "97465c3e593cec935ce45aab208201742a43a316de2334a6e8a745108d6f1553",
+      "size_bytes": 226269
+    },
+    {
+      "artifact_relative_path": "03_experiments/code/revision_accounting.py",
+      "sha256": "fa631bfaf1d70ffa46404607db437fe88e3751d37ae9dfee8d1dcf922d88bbb8",
+      "size_bytes": 108789
+    },
+    {
+      "artifact_relative_path": "03_experiments/results/prototype/prototype_run_meta_20260822_112955.json",
+      "sha256": "6ed9aa64e7d6b5ee88cd1ca88206a09fd2e36655b00c7ab393b417349d54c513",
+      "size_bytes": 30770
+    }
+  ]
+}

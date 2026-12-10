@@ -1,0 +1,83 @@
+{
+  "source_sha256": "b04067c6f72a41a7b26a9c7b1df5774929c33233a8d916c6489b1fe887f342a9",
+  "baseline_run_id": "20260822_112955",
+  "environment": {
+    "host": {
+      "machine": "AMD64",
+      "processor": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+      "processor_identifier": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+      "logical_cpu_count": 24,
+      "physical_cpu_count": 24,
+      "physical_cpu_count_note": "Windows processor-core records via GetLogicalProcessorInformationEx",
+      "total_physical_memory_bytes": 68112736256
+    },
+    "operating_system": {
+      "platform": "Windows-11-10.0.26200-SP0",
+      "system": "Windows",
+      "release": "11",
+      "version": "10.0.26200"
+    },
+    "python": {
+      "version": "3.14.5 (tags/v3.14.5:5607950, May 10 2026, 10:43:50) [MSC v.1944 64 bit (AMD64)]",
+      "implementation": "CPython",
+      "executable": "python.exe",
+      "numpy_version": "2.5.1"
+    },
+    "cpu_affinity": "not pinned; placement is controlled by the OS scheduler"
+  },
+  "parameters": {
+    "shard_counts": [
+      16
+    ],
+    "rho_values": [
+      0.3
+    ],
+    "arrival_rates": [
+      60.0
+    ],
+    "seeds": [
+      11,
+      22,
+      33,
+      44,
+      55,
+      66,
+      77,
+      88,
+      99,
+      110,
+      121,
+      132,
+      143,
+      154,
+      165,
+      176,
+      187,
+      198,
+      209,
+      220
+    ],
+    "protocols": [
+      "sharder"
+    ],
+    "experiment_suite": "reviewer_directed_emulator_resource_validation",
+    "c_lock": 4,
+    "w": 4,
+    "T_u": 10.0,
+    "T_l": 10.0,
+    "mu_n": 0.05,
+    "sigma_n": 0.01,
+    "proof_verify_sec": 0.005,
+    "B_l": 40960,
+    "h": 80,
+    "block_tx_capacity": 128,
+    "miner_pool_per_shard": 8,
+    "driver_tick_sec": 0.1,
+    "warmup_sec": 20.0,
+    "measure_sec": 120.0,
+    "drain_sec": 60.0,
+    "time_scale": 2.5
+  },
+  "case_workers": 1,
+  "state_directory": null
+}

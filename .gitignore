@@ -6,4 +6,6 @@ fgcs_artifact_venv/
 *.log
 *.tmp
 *.bak
-
+reproduced*/
+reproduced*.json
+*.zip

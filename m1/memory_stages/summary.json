@@ -1,0 +1,146 @@
+{
+  "n": 20,
+  "estimator": "equally weighted mean of seed means; two-sided Student t(19) 95% CI",
+  "offered": 43451,
+  "completed": 43451,
+  "source_s": {
+    "mean": 1.329970470440763,
+    "ci95": [
+      1.3210379437075117,
+      1.3389029971740145
+    ]
+  },
+  "coordination_s": {
+    "mean": 6.279398984314142,
+    "ci95": [
+      6.239998469103232,
+      6.318799499525052
+    ]
+  },
+  "exchange_s": {
+    "mean": 4.131672645941818,
+    "ci95": [
+      4.094417776028403,
+      4.168927515855233
+    ]
+  },
+  "destination_s": {
+    "mean": 1.624718234565493,
+    "ci95": [
+      1.6145385242105836,
+      1.6348979449204022
+    ]
+  },
+  "total_s": {
+    "mean": 13.365760335262216,
+    "ci95": [
+      13.350826309872131,
+      13.380694360652301
+    ]
+  },
+  "source_inbox_s": {
+    "mean": 0.1533111555175042,
+    "ci95": [
+      0.13537216165784743,
+      0.171250149377161
+    ]
+  },
+  "source_materialization_s": {
+    "mean": 0.038083852629044956,
+    "ci95": [
+      0.03291481319341472,
+      0.04325289206467519
+    ]
+  },
+  "late_request_s": {
+    "mean": 2.606274348627985,
+    "ci95": [
+      2.5552924467436515,
+      2.6572562505123187
+    ]
+  },
+  "source_response_s": {
+    "mean": 1.2524935703666384,
+    "ci95": [
+      1.243972243111071,
+      1.261014897622206
+    ]
+  },
+  "response_delivery_s": {
+    "mean": 0.060436195642894514,
+    "ci95": [
+      0.05951691624637843,
+      0.0613554750394106
+    ]
+  },
+  "destination_inbox_s": {
+    "mean": 0.007831887529827691,
+    "ci95": [
+      0.006450852128965862,
+      0.00921292293068952
+    ]
+  },
+  "destination_check_s": {
+    "mean": 0.01324163562792303,
+    "ci95": [
+      0.012345023271403171,
+      0.014138247984442888
+    ]
+  },
+  "request_after_lower_s": {
+    "mean": 2.3846889443628987,
+    "ci95": [
+      2.337424021432093,
+      2.4319538672937044
+    ]
+  },
+  "requests_before_lower_fraction": {
+    "mean": 0.2513210854721539,
+    "ci95": [
+      0.24591320846569542,
+      0.25672896247861243
+    ]
+  },
+  "requests_after_ready_fraction": {
+    "mean": 0.7420221202383606,
+    "ci95": [
+      0.736099462078283,
+      0.7479447783984381
+    ]
+  },
+  "process_cpu_time_sec": {
+    "mean": 55.6703125,
+    "ci95": [
+      51.03776340762781,
+      60.302861592372196
+    ]
+  },
+  "elapsed_wall_s": {
+    "mean": 500.11633833499945,
+    "ci95": [
+      500.10557934402954,
+      500.1270973259694
+    ]
+  },
+  "proof_phase_fraction_of_mean_exchange": {
+    "source_inbox_s": 0.0371063171396428,
+    "source_materialization_s": 0.00921753872888536,
+    "late_request_s": 0.6308036894423137,
+    "source_response_s": 0.30314443512286815,
+    "response_delivery_s": 0.014627537276520617,
+    "destination_inbox_s": 0.0018955731010103793,
+    "destination_check_s": 0.003204909188758972
+  },
+  "execution_checks": {
+    "all_measured_cross_transfers_completed": true,
+    "wall_seconds_min": 500.0674457999994,
+    "wall_seconds_max": 500.1514681999979,
+    "sum_per_seed_wall_seconds": 10002.32676669999,
+    "interior_block_ticks_scheduled": 25280,
+    "interior_block_ticks_executed": 25280,
+    "interior_block_ticks_missing": 0,
+    "terminal_block_ticks_excess": 0,
+    "state_persistence_calls": 0,
+    "state_persistence_bytes": 0
+  }
+}

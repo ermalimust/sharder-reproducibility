@@ -1,0 +1,145 @@
+{
+  "method": "unchanged original TxGeneratorThread.run_impl, catch-up without wall-clock waits; no protocol simulation",
+  "checks": [
+    {
+      "seed": 11,
+      "scheduled_trace_sha256": "bbc0963c7c727ae81eec67d9ae6f4cc6b800af28f02b9e54560e1ab1eed01051",
+      "generated": 8510,
+      "offered_measured_cross": 2192,
+      "matches_paced_run": true
+    },
+    {
+      "seed": 22,
+      "scheduled_trace_sha256": "37ab70c0ddfc09d91d080fc72fd0a9ab9fc405073344d54aa726b3a9a55d091c",
+      "generated": 8544,
+      "offered_measured_cross": 2240,
+      "matches_paced_run": true
+    },
+    {
+      "seed": 33,
+      "scheduled_trace_sha256": "16e8e665ec7f65c280f242a0dae8a9f4f3349a08513c088bd42e173383907fa2",
+      "generated": 8356,
+      "offered_measured_cross": 2135,
+      "matches_paced_run": true
+    },
+    {
+      "seed": 44,
+      "scheduled_trace_sha256": "ca9fce49cd112a92265bb636c02db3d442b0f39c5071c7f5314fba2e8e150adb",
+      "generated": 8463,
+      "offered_measured_cross": 2152,
+      "matches_paced_run": true
+    },
+    {
+      "seed": 55,
+      "scheduled_trace_sha256": "c4ddf92fabcf559807e45f9912be58c7c818280e9d7efcdf989a9feb8aeefc8d",
+      "generated": 8566,
+      "offered_measured_cross": 2253,
+      "matches_paced_run": true
+    },
+    {
+      "seed": 66,
+      "scheduled_trace_sha256": "4624eb9ba198125afd655e175c0baa9499f33885976090d9c02a5dcf8e1366bf",
+      "generated": 8493,
+      "offered_measured_cross": 2238,
+      "matches_paced_run": true
+    },
+    {
+      "seed": 77,
+      "scheduled_trace_sha256": "bf6bef030a18083f57a3b6520b5ad9c468522f76df73d5ab1b0e74e29cfd1998",
+      "generated": 8349,
+      "offered_measured_cross": 2060,
+      "matches_paced_run": true
+    },
+    {
+      "seed": 88,
+      "scheduled_trace_sha256": "f2734f2183c7b3b76a420ba6ff2cec5f477a0dade1d897590acba8d26b5b401d",
+      "generated": 8537,
+      "offered_measured_cross": 2176,
+      "matches_paced_run": true
+    },
+    {
+      "seed": 99,
+      "scheduled_trace_sha256": "fac760e5d2614afc3f515731af781a12b61d9a1f636db3bb3049e3f468d94034",
+      "generated": 8389,
+      "offered_measured_cross": 2112,
+      "matches_paced_run": true
+    },
+    {
+      "seed": 110,
+      "scheduled_trace_sha256": "3a157234df5cb36ddd5ac26c443b28da7ed9be9a6c1f3dc0b8c5d57b5d08182f",
+      "generated": 8359,
+      "offered_measured_cross": 2179,
+      "matches_paced_run": true
+    },
+    {
+      "seed": 121,
+      "scheduled_trace_sha256": "9d3674b29ccaa3afe321acb27f9ff707ff00b936dd162e0cbef36b97083fbc8d",
+      "generated": 8441,
+      "offered_measured_cross": 2170,
+      "matches_paced_run": true
+    },
+    {
+      "seed": 132,
+      "scheduled_trace_sha256": "9a6654f338f7033d10c687131fd3a7bbdd48be32646897f94f7ea542a4e2c7ea",
+      "generated": 8583,
+      "offered_measured_cross": 2315,
+      "matches_paced_run": true
+    },
+    {
+      "seed": 143,
+      "scheduled_trace_sha256": "8572913c49be8f1ee17b468738f13bd4959b31183a0b92ee3eb19d836e1813e5",
+      "generated": 8416,
+      "offered_measured_cross": 2190,
+      "matches_paced_run": true
+    },
+    {
+      "seed": 154,
+      "scheduled_trace_sha256": "106998fbc5513dfc6432b2b48b99ab1015628ade1d4a9533af9b7e5f1693fa28",
+      "generated": 8439,
+      "offered_measured_cross": 2175,
+      "matches_paced_run": true
+    },
+    {
+      "seed": 165,
+      "scheduled_trace_sha256": "b6d96f478d07bdbc9da096860e91d33b35db945f4beaf9c2be7e4ebf2fcfa6dc",
+      "generated": 8398,
+      "offered_measured_cross": 2123,
+      "matches_paced_run": true
+    },
+    {
+      "seed": 176,
+      "scheduled_trace_sha256": "808c70537018a49a779bad9a5901b7a9e08eca55238fa42ead8480153f2824c2",
+      "generated": 8322,
+      "offered_measured_cross": 2166,
+      "matches_paced_run": true
+    },
+    {
+      "seed": 187,
+      "scheduled_trace_sha256": "79fd526bea95d86351fe03aae30722708187e75edb7c139fe8dd58f6f9f010cd",
+      "generated": 8381,
+      "offered_measured_cross": 2127,
+      "matches_paced_run": true
+    },
+    {
+      "seed": 198,
+      "scheduled_trace_sha256": "ac555210362ca9d31a2ae8a1c58767b675915025e28e49ebca3d354b4dd3ab5e",
+      "generated": 8195,
+      "offered_measured_cross": 2102,
+      "matches_paced_run": true
+    },
+    {
+      "seed": 209,
+      "scheduled_trace_sha256": "901cf7bfd386de969e14cd6ec2d9676f59876768f6199f11c8e28f0323feab16",
+      "generated": 8281,
+      "offered_measured_cross": 2160,
+      "matches_paced_run": true
+    },
+    {
+      "seed": 220,
+      "scheduled_trace_sha256": "5ec2a44f70d9948c65df37b81ffe268a01bb9f76b7929f2be52464a9635a84ea",
+      "generated": 8436,
+      "offered_measured_cross": 2186,
+      "matches_paced_run": true
+    }
+  ]
+}

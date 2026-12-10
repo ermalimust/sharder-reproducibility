@@ -1,0 +1,48 @@
+{
+  "note": "Identical declared workload seeds and generator parameters; same recorded processor model/Python/NumPy, newer Windows build and additional observers. Differences are descriptive across runs, not isolated effects of any single cause.",
+  "seeds": [
+    11,
+    22,
+    33,
+    44,
+    55,
+    66,
+    77,
+    88,
+    99,
+    110,
+    121,
+    132,
+    143,
+    154,
+    165,
+    176,
+    187,
+    198,
+    209,
+    220
+  ],
+  "offered_counts_match": true,
+  "metrics": {
+    "source_s": {
+      "prior_mean": 1.3296958834446109,
+      "current_mean": 1.329970470440763,
+      "current_minus_prior_mean": 0.0002745869961522596
+    },
+    "destination_s": {
+      "prior_mean": 1.6358400249077936,
+      "current_mean": 1.624718234565493,
+      "current_minus_prior_mean": -0.011121790342300708
+    },
+    "total_s": {
+      "prior_mean": 13.358010370270952,
+      "current_mean": 13.365760335262216,
+      "current_minus_prior_mean": 0.007749964991262903
+    },
+    "process_cpu_time_sec": {
+      "prior_mean": 49.48828125,
+      "current_mean": 55.6703125,
+      "current_minus_prior_mean": 6.18203125
+    }
+  }
+}

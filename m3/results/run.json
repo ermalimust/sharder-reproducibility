@@ -1,0 +1,68 @@
+{
+  "created_utc": "2026-12-10T09:36:35Z",
+  "python": "3.14.5",
+  "numpy": "2.5.1",
+  "simpy": "4.1.1",
+  "matplotlib": "3.11.1",
+  "os": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+  "logical_cpu_count": 24,
+  "workers": 4,
+  "job_count": 700,
+  "lambda_s": 2.5,
+  "shards": [
+    4,
+    16,
+    64,
+    128,
+    256
+  ],
+  "seeds": [
+    11,
+    22,
+    33,
+    44,
+    55,
+    66,
+    77,
+    88,
+    99,
+    110,
+    121,
+    132,
+    143,
+    154,
+    165,
+    176,
+    187,
+    198,
+    209,
+    220
+  ],
+  "variants": [
+    "sharder_all",
+    "coe_all",
+    "sharder_local",
+    "coe_local",
+    "sharder_pull_only",
+    "coe_batched_all",
+    "coe_batched_local"
+  ],
+  "original_run_id": "20260820_154753",
+  "original_raw_sha256": "a8ea9e6f45fb71a491de9db49f4c5ed9859f081245d7b40f06bed02641eda29f",
+  "code_sha256": {
+    "run_experiments.py": "f4a8052c179ad44cdc4d7fc348183b620c01fb5be710d100820a83ca83e4e3fe",
+    "code/extended_des.py": "6fc356cf2c1831af3716eecb55ca10370e1fa1c817997b3bdcd2b439d7448c45",
+    "code/vendor/sharder_simpy.py": "97465c3e593cec935ce45aab208201742a43a316de2334a6e8a745108d6f1553",
+    "code/vendor/revision_accounting.py": "fa631bfaf1d70ffa46404607db437fe88e3751d37ae9dfee8d1dcf922d88bbb8"
+  },
+  "protocol_notes": {
+    "Local": "Only destination source-certificate checks change from q*P*D to q*K; full-bundle byte/hash/service costs retained.",
+    "Pull-only": "Remove destination full-object bundle push and reconstruction; preserve all certification, consensus, source proof-retention materialization and per-claim no-cache pull costs.",
+    "Batched COE": "Same 2.5-second source timer and 64-output cap as Sharder; keep COE request/delivery/receipt path and all per-output metadata/hash work. Sensitivity of the declared abstraction, not an Arete reproduction."
+  },
+  "completed_jobs": 700,
+  "elapsed_wall_seconds": 103.81567920000816,
+  "matched_arrival_groups": 100,
+  "all_controls_checked": 200
+}

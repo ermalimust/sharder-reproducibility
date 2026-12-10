@@ -1,0 +1,45 @@
+{
+  "assets": [
+    {
+      "filename": "FGCS_reproducibility_public_v1.0.0.zip",
+      "release_tag": "v1.2.0",
+      "purpose": "Original DES, emulator, runs, and tests",
+      "size_bytes": 6740909,
+      "sha256": "ef9479aa93943342f511f2ba2c8118ad3d91a4cca5e2e4298c6736828f2c43c4",
+      "url": "https://github.com/ermalimust/sharder-reproducibility/releases/download/v1.2.0/FGCS_reproducibility_public_v1.0.0.zip"
+    },
+    {
+      "filename": "FGCS_R2_evidence_v1.2.0.zip",
+      "release_tag": "v1.2.0",
+      "purpose": "Initial round-two capacity, calibration, recovery, persistence, and cryptography evidence",
+      "size_bytes": 1321290,
+      "sha256": "53121b0e68745ca3ce8955314a9bdcf0107850d8b27e90689013d3c03195cbbf",
+      "url": "https://github.com/ermalimust/sharder-reproducibility/releases/download/v1.2.0/FGCS_R2_evidence_v1.2.0.zip"
+    },
+    {
+      "filename": "FGCS_R2_followup_v1.2.0.zip",
+      "release_tag": "v1.2.0",
+      "purpose": "First policy replay, stage/proof observations, and lower-chain interruption",
+      "size_bytes": 2509552,
+      "sha256": "75982ca45576dc440f3511c955347385265e928acc047f863e3dce0874a97fb2",
+      "url": "https://github.com/ermalimust/sharder-reproducibility/releases/download/v1.2.0/FGCS_R2_followup_v1.2.0.zip"
+    },
+    {
+      "filename": "FGCS_R2_policy_role_evidence_20261206.zip",
+      "release_tag": "v1.3.0",
+      "purpose": "Supplementary Material S1: COE policy replay and role accounting",
+      "size_bytes": 3596873,
+      "sha256": "a010200d42a2ed0444afe3e0df3807a4c8b367a5adf2932ba4d254b7d0e95254",
+      "url": "https://github.com/ermalimust/sharder-reproducibility/releases/download/v1.3.0/FGCS_R2_policy_role_evidence_20261206.zip"
+    },
+    {
+      "filename": "FGCS_R2_extended_evidence_20261210.zip",
+      "release_tag": "v1.4.0",
+      "purpose": "Supplementary Material S2: complete end-to-end policy/batching results, stage/proof follow-up, readable supplement, raw rows and replay instructions",
+      "size_bytes": 28773347,
+      "sha256": "bb5e97ef3bc756c0547263ca57f8d2a7c07feb2eba5bcd14a74a233c9488f779",
+      "url": "https://github.com/ermalimust/sharder-reproducibility/releases/download/v1.4.0/FGCS_R2_extended_evidence_20261210.zip",
+      "status": "FINAL_ARCHIVE_VERIFIED"
+    }
+  ]
+}

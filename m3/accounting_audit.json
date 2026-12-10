@@ -1,0 +1,8 @@
+{
+  "tested_release_shapes": 500,
+  "variant_checks": 3500,
+  "resource_component_checks": 14000,
+  "Local_changes_only_destination_source_certificate_checks": true,
+  "pull_only_preserves_certification_consensus_retention_and_full_proof_costs": true,
+  "batched_coe_keeps_application_metadata_and_hash_work": true
+}

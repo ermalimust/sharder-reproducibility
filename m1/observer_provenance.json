@@ -1,0 +1,11 @@
+{
+  "base_observers": {
+    "run_emulator_probe.py": "accd670a2a4eb3ebccf8fad1f2a8e85f581302d61646d8115c01e39df5a4daba",
+    "proof_service.py": "5707746c898e4f3251ae38331b7f766e088a5e9e3db81faaaf2d9c576160941a"
+  },
+  "changes": [
+    "Retained original observation hooks and added raw monotonic cut-point timestamps to output rows.",
+    "Removed single-seed command-line functions; the new runner selects original 20 seeds and serial memory backend."
+  ],
+  "protocol_source_unchanged": true
+}

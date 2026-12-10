@@ -1,0 +1,395 @@
+{
+  "script": "code/sharder_prototype.py",
+  "script_sha256": "b04067c6f72a41a7b26a9c7b1df5774929c33233a8d916c6489b1fe887f342a9",
+  "metrics_schema_version": "2026-08-22.12",
+  "protocol_contract": {
+    "schema_version": "2026-08-22.12",
+    "source_checkpoint": {
+      "canonical_id": "H(domain || encode(r))",
+      "core_fields": [
+        "epoch",
+        "source_shard",
+        "height",
+        "previous_certified_checkpoint_hash",
+        "block_hash",
+        "burn_output_root"
+      ],
+      "proof_root_field": "burn_output_root",
+      "protocol_state_root_field_present": false,
+      "authentication": "structural_11_of_16_deterministic_mock_certificate"
+    },
+    "source_burn_output_tree": {
+      "layout": "fixed_depth_20_sparse",
+      "capacity": 1048576,
+      "source_tx_index_bound": "0 <= t < 2^16",
+      "outputs_per_transaction": 16,
+      "slot_rule": "16*t+j",
+      "occupied_leaf_payload": "exact_84_byte_output_only",
+      "empty_subtrees_precomputed": true,
+      "hash_domains": {
+        "empty_leaf": "sharder/source-burn/empty-leaf/v1",
+        "output_leaf": "sharder/source-burn/output-leaf/v1",
+        "internal_node": "sharder/source-burn/internal-node/v1"
+      },
+      "witness_sibling_hashes": 20,
+      "directions_derived_from_authenticated_locator": true,
+      "wire_leaf_index_count_or_direction_fields_present": false,
+      "execution_boundaries": {
+        "source_proposer": "hash_each_exact_output_leaf_then_each_unique_occupied_parent",
+        "lower_validator": "reconstruct_root_and_verify_each_retained_path",
+        "destination_validator": "hash_output_leaf_plus_20_internal_nodes",
+        "empty_tree_allocation": "none_precomputed_empty_subtree_hashes",
+        "separate_hash_operation_counter_in_prototype_csv": false,
+        "normalized_resource_authority": "canonical_sorted_updates_charge_21_hashes_per_occupied_output"
+      }
+    },
+    "lower_membership": {
+      "typed_source_leaf_payload": [
+        "canonical_scid"
+      ],
+      "capacity": 1024,
+      "tree_depth": 10,
+      "domain_separated_from_burn_output_tree": true,
+      "header_fields_include": [
+        "ordered_records_root",
+        "record_count",
+        "start_global_version"
+      ],
+      "ordered_version_rule": "start_global_version + record_index",
+      "finality_certificate_binds_entire_header": true
+    },
+    "mock_certificate_structure": {
+      "committee_size": 16,
+      "f_byzantine": 5,
+      "quorum": 11,
+      "signer_bitmap_bytes": 2,
+      "roles": [
+        "source-checkpoint",
+        "lower-finality",
+        "end-of-epoch"
+      ],
+      "ordered_distinct_in_committee_signer_list_required": true,
+      "per_seat_hash_authenticator_not_real_signature": true
+    },
+    "source_output_lifecycle": [
+      "TENTATIVE",
+      "SOURCE_CERTIFIED",
+      "LOWER_FINALIZED",
+      "CLAIMED"
+    ],
+    "source_publication_retention": "until_valid_lower_fc_membership",
+    "claim_transport": "pull_only",
+    "proof_push_outbox_present": false,
+    "early_authenticated_request_policy": "durably_retained_and_deduplicated_until_lower_finality_then_answered",
+    "destination_retry_policy": "one_live_timer_per_unresolved_claim",
+    "proof_receipt_batch_limit": 64,
+    "proof_receipt_batch_commit": "validate_all_then_one_atomic_replace",
+    "durable_pull_control_batching": {
+      "window_sim_sec": 2.5,
+      "flush_at_item_cap": 64,
+      "volatile_precommit_items_counted_as_pending_inbox": true,
+      "crash_recovery": "destination_retry_or_idempotent_duplicate_response"
+    },
+    "shard_scheduler": {
+      "anchored_block_deadlines_first": true,
+      "control_priority_burst_limit": 64,
+      "regular_lane_forced_after_control_burst": true
+    },
+    "claim_request": {
+      "signed_core_bytes": 68,
+      "mock_authenticator_bytes": 64,
+      "signed_request_bytes": 132,
+      "response_request_id_bytes": 16,
+      "locator_fields": [
+        "source_shard",
+        "source_checkpoint_height",
+        "source_tx_index",
+        "output_index",
+        "claim_key",
+        "destination_header_context"
+      ]
+    },
+    "proof_material": {
+      "durable_reusable": "output_plus_fixed_source_path_plus_source_SC_plus_lower_header_FC_path",
+      "request_specific": "request_id_plus_64_byte_mock_response_authenticator",
+      "request_specific_fields_persisted_with_reusable_material": false
+    },
+    "receipt_gc_enabled": false,
+    "epoch_handoff": {
+      "phases": [
+        "ACTIVE",
+        "FREEZING",
+        "SEALED"
+      ],
+      "seal_record": "separate_EOC",
+      "transition_retransmitted_until_all_shard_acks": true
+    },
+    "durability": {
+      "shard_state": "atomic_replace_unified_per_shard_document",
+      "shard_state_schema": "atomic-shard-state-v8",
+      "lower_state": "atomic_replace_lower_chain_document",
+      "lower_state_schema": "lower-chain-state-v3",
+      "live_source_periodically_replays_durable_publications": true,
+      "source_restart_replays_durable_publications": true,
+      "transport_acceptance_clears_source_publication": false,
+      "lower_restart_replays_finalized_source_records": true,
+      "lower_restart_replays_unacked_transition": true,
+      "claim_request_waiters_share_atomic_shard_document": true,
+      "waiter_removed_only_after_valid_destination_receipt": true
+    },
+    "wire_bytes": {
+      "source_checkpoint_record": 822,
+      "lower_header": 344,
+      "lower_finality_certificate": 706,
+      "claim_request": 132,
+      "claim_proof_response": 3048,
+      "eoc_core": 54,
+      "certified_eoc": 760
+    },
+    "persistent_storage_fields": [
+      "lower_persistent_storage_bytes",
+      "shard_persistent_storage_bytes",
+      "source_persistent_storage_bytes",
+      "destination_persistent_storage_bytes",
+      "persistent_storage_bytes"
+    ]
+  },
+  "generated_at_local": "2026-08-22T22:37:31",
+  "study_scope": "normal-case single-host threaded emulator only",
+  "time_scaling": {
+    "wall_seconds_per_simulated_second": 2.5,
+    "nominal_simulated_seconds_per_wall_second": 0.4,
+    "reproduction_cli_argument": "--time-scale 2.5",
+    "interpretation": "nominal configured acceleration only; workload-arrival fidelity, scheduled round count, and end-of-run backlog must be checked before interpreting a run"
+  },
+  "environment": {
+    "host": {
+      "hostname": "TB-Catking2",
+      "machine": "AMD64",
+      "processor": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+      "processor_identifier": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+      "logical_cpu_count": 24,
+      "physical_cpu_count": 24,
+      "physical_cpu_count_note": "Windows processor-core records via GetLogicalProcessorInformationEx",
+      "total_physical_memory_bytes": 68112736256
+    },
+    "operating_system": {
+      "platform": "Windows-11-10.0.26200-SP0",
+      "system": "Windows",
+      "release": "11",
+      "version": "10.0.26200"
+    },
+    "python": {
+      "version": "3.14.5 (tags/v3.14.5:5607950, May 10 2026, 10:43:50) [MSC v.1944 64 bit (AMD64)]",
+      "implementation": "CPython",
+      "executable": ".venv\\Scripts\\python.exe",
+      "numpy_version": "2.5.1"
+    },
+    "cpu_affinity": "not pinned; placement is controlled by the OS scheduler"
+  },
+  "deployment_model": {
+    "shard_nodes_per_case": "N local shard threads",
+    "lower_chain_nodes_per_case": 1,
+    "client_driver_per_case": 1,
+    "network_model": "queue-based local delivery with scaled timing and delayed message injection",
+    "upper_chain_model": "simplified PoW / Block-DAG producer with effective interval T_u / w",
+    "lower_chain_model": "periodic ordering node with capacity floor(B_l / h) digests per round",
+    "vrf_sortition_model": "minimum VRF-style ticket among successful shard miners observed in the current lower-chain window",
+    "sharder_state_storage": "one per-shard temporary durable JSON state document combining source accounts/burns, destination balances/consumed keys, and committed block context, source-checkpoint ancestry, durable authenticated claim-request waiters, and an idempotent publication outbox; measured before automatic cleanup",
+    "lower_chain_state_storage": "one temporary durable JSON document atomically retaining ordered source prefixes, version/header progress, finalized publication replay records, accepted EOCs, and pending epoch-transition ACK state; measured before automatic cleanup"
+  },
+  "execution_placement": {
+    "main_process_id": 3940,
+    "worker_process_ids": [
+      3940
+    ],
+    "worker_processes_effective": 0,
+    "case_placement": "serial cases in the main Python process",
+    "threads_per_case": "N shard protocol threads + 1 lower-chain protocol thread + 1 client-generator protocol thread, all in the same case process; the worker's main thread supervises them",
+    "network_placement": "single host; no sockets or remote machines",
+    "cpu_affinity": "not pinned; OS scheduler placement"
+  },
+  "implementation_disclosure": {
+    "claim_key_schema": "SHA-256 over the byte domain sharder/claim-key/v1 followed by u32be source_shard, raw32 tx_id (integer IDs use u256be), and u32be output_index; destination shard is proof-bound but not part of output identity",
+    "proof_material_commitment": "request-independent local SHA-256 checksum over the durably retained output, fixed source path, source SC, lower header/FC/list path, and ancestry context; it is not a wire field and is never sent as proof authentication",
+    "claim_request_and_response_authentication": "the request encodes an exact 68-byte core (including a destination-bound 16-byte mock header and the full source checkpoint/transaction/output/claim locator) plus a deterministic 64-byte mock signature. Its 16-byte request ID is SHA-256(sharder/proof-request-id/v1 || signed_request132) truncated to 128 bits. The provider response uses a separate deterministic 64-byte two-hash mock authenticator over request_id and the complete proof. These mock bytes are not Ed25519 signatures",
+    "burn_output_wire_encoding": "exact 84 bytes: u32be source shard, u32be destination shard, raw32 txid, u32be output index, raw32 receiver, and u64be amount. Emulator integer txids use u256be; receiver labels map to raw32 as SHA-256(sharder/receiver-id/v1 || UTF-8 label) without padding or truncation",
+    "finality_context_model": "epoch-aware structural 11-of-16 mock certificates for source checkpoints, lower finality, and EOCs. Each carries a 2-byte bitmap and an ordered list of 11 distinct in-committee signer entries; every per-seat SHA-256 mock authenticator binds role, epoch, deterministic committee, signed digest, seat, and signer identity. Source SCs bind the canonical checkpoint core, lower FCs bind the complete lower header, and EOC QCs bind the EOC hash. These are structural deterministic emulations, not Ed25519 signatures or execution of a BFT protocol",
+    "mock_certificate_execution": {
+      "committee_size": 16,
+      "f_byzantine": 5,
+      "quorum": 11,
+      "signer_bitmap_bytes": 2,
+      "rejects": "missing/tampered/wrong-core certificates, bitmap/list mismatch, duplicate or out-of-committee seats, and insufficient quorum",
+      "cryptographic_boundary": "the emulator checks deterministic per-seat hash authenticators; it does not generate or verify real Ed25519 signatures",
+      "representation_note": "seat and signer identifiers are explicit decoded emulator fields for structural validation. The 822/706/760 constants are the separate analytical wire schema (bitmap plus raw 64-byte signatures), not Python JSON object sizes"
+    },
+    "source_checkpoint_ancestry": "only digest-bearing source burn blocks advance the durable mock source-certified checkpoint H(epoch, source shard, height, previous checkpoint, block hash, burn-output root). Multiple source checkpoints may pipeline; durable outbox replay is by increasing block height, and the lower emulator accepts only a monotone contiguous hash-chain prefix with one successor per predecessor. Destination-only/intra-only blocks do not advance this chain",
+    "epoch_model": "the run begins at emulator epoch 1; each source can atomically enter FREEZING to establish a cutoff, drain all certification/lower-publication work, and then publish a separate EOC. The lower node orders one valid EOC per shard, finalizes a transition record binding all sealed tips/cutoffs/EOC hashes, and retransmits it until every shard durably applies and acknowledges it. New-epoch burns are admitted only after the local transition commit",
+    "merkle_witness_execution": "a fixed depth-20 sparse burn-output tree with capacity 2^20 and slot=16*t+j for t<2^16 and j<16. EMPTY subtree hashes are precomputed and only occupied branches are materialized. An occupied leaf hashes only the exact 84-byte output under the sharder/source-burn/output-leaf/v1 byte domain; source_tx_index is not repeated in the leaf. Each proof carries exactly 20 sibling hashes; directions derive from the authenticated request locator, so no source leaf index/count/direction fields are in the response. The lower list remains a separate fixed-capacity (1024-leaf, depth-10) domain-separated tree whose source leaf contains only canonical scid. Neither tree is a full account-state trie",
+    "source_sparse_tree_hash_boundary": "the source proposer hashes every accepted exact-84-byte output leaf and every unique occupied ancestor while reusing shared branches; EMPTY subtrees are precomputed without allocating 2^20 leaves. Lower validation reconstructs the root and verifies each retained 20-sibling path; destination validation hashes one output leaf plus 20 internal nodes. These operations execute and contribute to measured process CPU/memory, but the prototype CSV has no separate hash-op counter. The normalized resource model is the accounting authority and charges the reproducible no-reuse rule of 21 hashes per occupied output",
+    "source_transaction_output_model": "the current workload TransactionRecord carries one burn output and may use any j in [0,15]. The fixed tree, digest reconstruction, and proof verifier support multiple distinct j slots for the same authenticated source transaction index; multi-output transaction creation is not generated by the workload driver",
+    "lower_membership_binding": "the lower header binds ordered_records_root, record_count, and start_global_version; its structural 11-of-16 mock FC binds the whole header. A claim includes both the structural source SC and lower FC, carries the source-record index and lower inclusion path, and ordered_version must equal start_global_version + record_index",
+    "destination_claim_state_machine": "validated claims enter a volatile reservation set; only destination block production atomically inserts the consumed key and credits the receiver",
+    "source_burn_state_machine": "source blocks validate registered sender, exact nonce, positive amount, sufficient balance, and unique output identity, then atomically debit the account and create a persistent immutable TENTATIVE output plus certification task. A valid mock source certificate advances it to SOURCE_CERTIFIED; valid lower FC membership advances it to LOWER_FINALIZED/claimable; a durable destination receipt is recorded as CLAIMED observation only",
+    "shard_block_transaction_boundary": "a state-changing shard block builds complete source and destination candidates in memory and publishes both, plus block height/hash/state root, through one atomic-replace JSON commit before emitting candidate or digest messages",
+    "shard_block_schedule": "deadlines are anchored at k*(T_u/w) from the common case start and restricted to the half-open simulated horizon [0,D), D=warmup+measure+drain. A delayed shard catches up every interior k before post-join measurement; the deadline at exactly D never executes. Stop-catch-up counters include every interior block physically completed at or after D, including work already in flight; its CPU, heap, storage, and wall time remain in the resource totals",
+    "source_output_retention": "every durable burn output retains reusable request-independent material: the exact output semantics, its 20-sibling source path, source block/ancestry/SC, and lower header/FC/list membership. Request ID, response envelope, and 64-byte response authenticator are materialized only for a pull and are not retained with that bundle. A deterministic destination receipt records CLAIMED, but receipt-based source garbage collection is disabled, so all outputs remain retained for the full run",
+    "receipt_gc_enabled": false,
+    "source_account_workload_model": "each Sharder shard pre-registers a fixed workload set of 64 sender accounts; the client driver uses only that set with sequential nonces and a declared emulator genesis balance of 1000000 units per sender",
+    "crash_recovery_boundary": "AtomicShardStateStore uses one atomic-replace document per shard. Reservations are deliberately volatile, so a pre-commit crash permits retry; a restart after replace observes the complete mixed source/destination block, never one component. LowerChainNode separately atomically persists ordered tips/heights, next version/header/round progress, finalized publication replay state, accepted EOCs, and pending transition/ACK state before emission. On restart it replays every durable finalized ordinary source record in version order plus each unacknowledged transition; exact source replay is idempotent and never allocates a new version. If lower crashes after accepting a source publication or EOC but before finalizing its volatile input queue, every live shard periodically resubmits the corresponding durable outbox task; a shard restart performs the same replay immediately. Exact EOC retries are collapsed within and across rounds, while conflicting same-source EOCs in one batch are all rejected. Formal run_case removes temporary stores only after capturing the row snapshot",
+    "durable_publication_outbox": "the same atomic shard document first stores a source-certification task and, after mock certification, a complete lower-publication task with burn transactions and witnesses. Transport acknowledgement never clears a certified publication; only durable validation of its lower FC and list membership does. Each source-block/EOC task arms a retry after max(2*T_l, 4*mu_n, 0.001) simulation seconds and keeps rearming until its durable state transition removes the task. The lower node deduplicates replay by publication ID; same-batch EOC duplicates are collapsed by source/hash. There is no proof-delivery push outbox: finalized bundles remain durable and are returned by the pull provider",
+    "claim_transport": "pull-only: claimant request followed by provider proof response. The analytical wire accounting uses a 132-byte signed request and a 3048-byte request-bound full-object on-wire response with no certificate-cache dependency. The response includes its 16-byte request ID, response framing, the 822-byte signed source record, 344-byte lower header, 706-byte lower FC, lower index plus 10 siblings, exact 84-byte output, exactly 20 source siblings, and dynamic 64-byte provider signature; the verifier derives source-tree position/directions from the retained authenticated request locator. Only reusable proof material is durable; the response envelope and deterministic 64-byte mock provider authenticator are generated per request. The emulator does not execute Ed25519. Destination receipt observation is outside this two-message critical path and never triggers source GC",
+    "epoch_control_wire_accounting": "a separate certified EOC is 54 bytes of canonical core plus a 2-byte bitmap and 11 64-byte signatures in the analytical schema (760 bytes total). A transition payload is exactly 20 + 76*N bytes. The emulator enforces the same bitmap/list/quorum structure with per-seat mock hashes for EOC and transition FC validation. Epoch-control traffic is not folded into the steady-state source-checkpoint DES accounting",
+    "proof_verification_delay_sim_sec": 0.005,
+    "proof_verification_delay_kind": "fixed scheduled simulation-time delay after executable commitment, Merkle, and structural mock-certificate validation",
+    "proof_verification_delay_wall_sec_at_time_scale": 0.0125,
+    "physical_digest_definition": "one submitted source block containing one or more burn transactions",
+    "digest_rate_denominator": "configured warmup + measurement + drain duration in simulated seconds; the corresponding counters cover the same full case lifetime",
+    "ordering_utilization_definition": "ordered physical digests divided by lower-chain rounds times floor(B_l / h) digest slots"
+  },
+  "metric_definitions": {
+    "measurement_window": "[warmup_sec, warmup_sec + measure_sec)",
+    "completed_total_during_measurement": "all completion events in the measurement window, irrespective of arrival cohort; used for measurement-window completion throughput",
+    "completed_cross_shard_during_measurement": "cross-shard completion events in the measurement window, irrespective of arrival cohort",
+    "measurement_window_completion_throughput_tps": "completed_total_during_measurement / measure_sec",
+    "drain_end_completion_ratio": "transactions arriving in the measurement window that complete by the configured drain end, divided by measurement-window arrivals",
+    "conditional_cross_shard_latency": "latency of cross-shard transactions arriving in the measurement window and completing by drain end; incomplete transactions are excluded",
+    "ordering_unit_kind": "physical_source_block_digest",
+    "ordering_observation_duration_sec": "configured warm-up + measurement + drain duration in simulated seconds",
+    "ordering_actual_rounds": "number of lower-chain release rounds actually processed",
+    "shard_block_schedule_reconciliation": "K=ceil(D/(T_u/w))-1 deadlines per shard; H0=K*N; interior executed=sum(min(h_i,K)); S=sum(max(K-h_i,0)); E=sum(max(h_i-K,0)); state_total_shard_block_height=H0-S+E. Min/max heights and blocks completed at or after D (including an in-flight crossing) are recorded after every worker joins. Transaction completion uses actual post-commit wall time and cannot be retroactively placed inside the half-open drain",
+    "ordering_offered_load_rate": "observed physical-digest submissions / ordering_observation_duration_sec",
+    "ordering_offered_load_factor": "ordering_offered_load_rate / ordering_nominal_capacity_rate",
+    "ordering_output_rate": "ordered physical digests / ordering_observation_duration_sec",
+    "ordering_nominal_capacity_rate": "ordering_capacity_per_round / T_l_sec",
+    "ordering_realized_scheduled_capacity_rate": "ordering_actual_rounds * ordering_capacity_per_round / ordering_observation_duration_sec",
+    "ordering_realized_service_fraction": "ordered physical digests / (ordering_actual_rounds * ordering_capacity_per_round)",
+    "state_claim_keys_count": "destination-block-committed consumed keys only",
+    "durable_consumed_claims": "count of durable destination consumed-key receipts; equal to state_claim_keys_count under the current schema",
+    "state_pending_claim_count": "verified claims queued for destination blocks",
+    "state_reserved_claim_count": "verified output identities reserved but not yet destination-block committed",
+    "state_destination_total_credited": "sum of amounts atomically credited by committed destination claims",
+    "source_burn_validation_failures": "source transactions rejected before debit/output creation because an account, nonce, balance, amount, destination, or output-identity check failed",
+    "state_source_account_count": "registered source accounts at case end",
+    "state_source_total_balance": "sum of source account balances at case end",
+    "state_source_burn_output_count": "persisted immutable source burn receipts at case end",
+    "retained_source_outputs": "all durable source burn outputs retained at case end; no receipt-based GC is assumed, so this is not an unclaimed-only count"
+  },
+  "backward_compatible_metric_fields": {
+    "completed_total_measured": "measurement-arrival cohort completed by drain end",
+    "completed_cross_shard": "cross-shard measurement-arrival cohort completed by drain end",
+    "completed_total_ratio": "alias of total_completion_ratio_by_drain_end",
+    "completed_cross_shard_ratio": "alias of cross_shard_completion_ratio_by_drain_end",
+    "total_completion_ratio": "alias of total_completion_ratio_by_drain_end",
+    "cross_shard_completion_ratio": "alias of cross_shard_completion_ratio_by_drain_end",
+    "throughput_tps": "legacy field: completed_total_measured / measure_sec; use measurement_window_completion_throughput_tps for output-window throughput",
+    "cross_shard_latency_mean_sec": "alias of cross_shard_latency_conditional_on_completion_mean_sec",
+    "cross_shard_latency_median_sec": "alias of cross_shard_latency_conditional_on_completion_median_sec",
+    "cross_shard_latency_p95_sec": "alias of cross_shard_latency_conditional_on_completion_p95_sec",
+    "lower_chain_physical_digest_output_rate_per_sim_sec": "alias of ordering_output_rate",
+    "ordering_physical_digest_capacity_rate_per_sim_sec": "alias of ordering_nominal_capacity_rate",
+    "ordering_utilization": "alias of ordering_realized_service_fraction",
+    "lower_chain_rounds": "alias of ordering_actual_rounds"
+  },
+  "resource_instrumentation": {
+    "process_cpu_time_sec": "time.process_time delta for the case process; includes all case threads",
+    "process_cpu_time_over_wall_ratio": "process CPU-time delta divided by the same run_case wall-time interval",
+    "python_heap_current_bytes": "tracemalloc current traced Python allocation bytes at case end; not RSS",
+    "python_heap_peak_bytes": "tracemalloc peak traced Python allocation bytes during the case; not RSS",
+    "native_memory_limitation": "tracemalloc excludes untraced native/library allocations and must not be interpreted as resident-set size (RSS)",
+    "persistent_storage_bytes": "physical lower_persistent_storage_bytes plus the physical bytes of every unified per-shard atomic state document, measured after thread shutdown and before per-case temporary-directory cleanup. Baseline remains 0 because it does not enable durable Sharder/lower state; driver outputs are excluded",
+    "lower_persistent_storage_bytes": "physical byte size of the atomic lower-chain JSON document retaining finalized ordered prefixes/publication replay records and epoch-transition recovery state",
+    "shard_persistent_storage_bytes": "sum of physical byte sizes of the unified atomic per-shard JSON documents; persistent_storage_bytes is exactly this field plus lower_persistent_storage_bytes for every raw run row",
+    "source_persistent_storage_bytes": "canonical serialized logical bytes of each persisted source component (accounts, all retained burn outputs/proof records, and durable publication outbox), summed across shards; the shared document envelope is excluded",
+    "destination_persistent_storage_bytes": "canonical serialized logical bytes of each persisted destination component (balances and durable consumed-claim receipts), summed across shards; the shared document envelope is excluded",
+    "storage_component_accounting_note": "persistent_storage_bytes equals lower_persistent_storage_bytes plus shard_persistent_storage_bytes. Source and destination fields are logical component serializations inside the shard documents, so their sum is not an additive decomposition of the physical total and excludes shard envelopes/block context",
+    "state_count_timing": "post-shutdown snapshot after all case threads join",
+    "state_inbox_message_count_note": "queue sizes are read only after producers and consumers have stopped; per-kind pending/handled fields reconcile the aggregate backlog",
+    "scheduler_and_persistence_counters": "per-kind scheduled-action and inbox counters, one-live claim retry timers, durable waiter counts, bounded waiter/receipt batch commits, physical shard state writes/bytes, and fsync wall time are post-join run-level diagnostics"
+  },
+  "statistical_summary": {
+    "standard_deviation": "sample standard deviation across finite seed results (ddof=1)",
+    "confidence_interval": "two-sided 95% Student-t interval: mean +/- t_(0.975,n-1)*s/sqrt(n)",
+    "critical_values": "embedded exact lookup for df=1..30; Cornish-Fisher approximation above 30",
+    "ci_fields": "*_ci95_halfwidth, *_ci95_low, *_ci95_high"
+  },
+  "out_of_scope": [
+    "network partition",
+    "cryptographic signature forgery resistance; finality authentication is mocked",
+    "adaptive Byzantine scheduling",
+    "abnormal block replacement",
+    "super committee intervention",
+    "full account-state-trie Merkle construction or verification",
+    "digital signature generation or verification",
+    "BFT consensus protocol execution",
+    "socket-based or multi-host networking",
+    "power-loss durability beyond file fsync plus atomic replace"
+  ],
+  "parameters": {
+    "shard_counts": [
+      16,
+      128
+    ],
+    "rho_values": [
+      0.3
+    ],
+    "arrival_rates": [
+      60.0
+    ],
+    "seeds": [
+      11,
+      22,
+      33,
+      44,
+      55,
+      66,
+      77,
+      88,
+      99,
+      110,
+      121,
+      132,
+      143,
+      154,
+      165,
+      176,
+      187,
+      198,
+      209,
+      220
+    ],
+    "protocols": [
+      "sharder",
+      "baseline"
+    ],
+    "experiment_suite": "reviewer_directed_emulator_resource_validation",
+    "c_lock": 4,
+    "w": 4,
+    "T_u": 10.0,
+    "T_l": 10.0,
+    "mu_n": 0.05,
+    "sigma_n": 0.01,
+    "proof_verify_sec": 0.005,
+    "B_l": 40960,
+    "h": 80,
+    "block_tx_capacity": 128,
+    "miner_pool_per_shard": 8,
+    "driver_tick_sec": 0.1,
+    "warmup_sec": 20.0,
+    "measure_sec": 120.0,
+    "drain_sec": 60.0,
+    "time_scale": 2.5
+  },
+  "num_cases": 80,
+  "parallel_mode": false,
+  "workers_requested": null,
+  "workers_effective": null,
+  "des_reference_file": null,
+  "output_files": {
+    "raw_csv": "results\\prototype\\prototype_run_metrics_20260822_112955.csv",
+    "aggregated_csv": "results\\prototype\\prototype_aggregated_metrics_20260822_112955.csv",
+    "metadata_json": "results\\prototype\\prototype_run_meta_20260822_112955.json",
+    "prototype_vs_des_csv": null
+  }
+}

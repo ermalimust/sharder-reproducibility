@@ -1,0 +1,6 @@
+# Recorded environment for this evidence. The emulator uses numpy only;
+# SimPy is required by the DES window and proof-sensitivity experiments.
+# The frozen revision_accounting module also imports Matplotlib via sharder_simpy.
+numpy==2.5.1
+simpy==4.1.1
+matplotlib==3.11.1

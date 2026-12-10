@@ -1,0 +1,4 @@
+numpy==2.5.1
+matplotlib==3.11.1
+simpy>=4.1,<5
+

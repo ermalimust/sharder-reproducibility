@@ -1,0 +1,9 @@
+{
+  "purpose": "software validation only; synthetic donor, excluded from scientific estimates",
+  "frozen_seed11_control_matches_prior_all_stages": true,
+  "offered_workload_hash_unchanged": true,
+  "synthetic_donor_interval_s": 1.0,
+  "observed_substituted_mean_proof_interval_s": 1.0,
+  "old_hops_and_verification_not_added": true,
+  "stage_additivity_and_collector_cohort_checks_passed": true
+}
